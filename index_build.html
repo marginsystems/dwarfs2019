@@ -2,85 +2,95 @@
 <html lang="en">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=990">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <title>Dwarfs: There and Back Again</title>
         <link rel="stylesheet" href="./app.css">
         <link rel="manifest" href="./manifest.json">
         <link rel="shortcut icon" href="./icon.png">
     </head>
     <body>
-        <div class="obj" id="title">
-            <h1>We have <b id="dwarf-count">1</b>
-                dwarf<b id="dwarf-plural">s</b><span id="gold-title">
-                    and <b id="gold-count">0</b> gold</span>.</h1>
-        </div>
-        <div class="obj" id="fortress">
-            <canvas id="can-fortress"></canvas>
-        </div>
-        <div class="obj" id="forest">
-            <canvas id="can-forest"></canvas>
-        </div>
-        <div class="obj" id="treasure">
-            <canvas id="can-treasure"></canvas>
+        <header class="obj" id="title">
+            <div class="brand">
+                <img src="icon.png" width="48" height="48" alt="">
+                <div>Dwarfs<small>There and Back Again</small></div>
+            </div>
+            <h1>
+                <span><span class="sentence">We have </span><b id="dwarf-count">1</b> dwarf<b id="dwarf-plural">s</b></span><span id="gold-title"><span class="sentence">
+                    and </span><b id="gold-count">0</b> gold</span><span class="sentence">.</span>
+            </h1>
+        </header>
+        <div class="route">
+            <div class="obj" id="fortress">
+                <canvas id="can-fortress"></canvas>
+            </div>
+            <div class="obj" id="forest">
+                <canvas id="can-forest"></canvas>
+            </div>
+            <div class="obj" id="treasure">
+                <canvas id="can-treasure"></canvas>
+            </div>
         </div>
         <div class="controls">
             <div class="obj" id="adventure">
-                <a id="btn-adventure" href="#">Send on Adventure</a>
+                <button id="btn-adventure">Send on Adventure</button>
             </div>
-            <div class="obj" id="draft">
-                <a id="btn-draft" href="#" disabled>Draft Another Dwarf<br>
-                    (<b id="dwarf-cost">1</b> gold)</a>
-            </div>
-            <div class="obj" id="covfefe">
-                <a id="btn-covfefe" href="#" disabled>Hot Coffee<br>
-                    (+20% dwarf speed, 10 gold)</a>
-            </div>
-            <div class="obj" id="autorun">
-                <a id="btn-autorun" href="#" disabled>Automated Adventuring<br>
-                    (20 gold)</a>
-            </div>
-            <div class="obj" id="fasta">
-                <a id="btn-fasta" href="#" disabled>Red Goes Fasta!<br>
-                    (+10% dwarf speed, 25 gold)</a>
-            </div>
-            <div class="obj" id="illuminate">
-                <a id="btn-illuminate" href="#" disabled>Illuminate The Forest<br>
-                    (+30% forest speed, 25 gold)</a>
-            </div>
-            <div class="obj" id="turborun">
-                <a id="btn-turborun" href="#" disabled>Turbo Button<br>
-                    (2x automation speed, 30 gold)</a>
-            </div>
-            <div class="obj" id="speedrun">
-                <a id="btn-speedrun" href="#" disabled>Intel Core i9<br>
-                    (2x automation speed, 40 gold)</a>
-            </div>
-            <div class="obj" id="orbital">
-                <a id="btn-orbital" href="#">Make Dwarfs<br>Work Again</a>
-            </div>
-            <div class="obj" id="develop">
-                <a id="btn-develop" href="#" disabled>Develop The Wasteland<br>
-                    (+30% wasteland speed, 20 gold)</a>
-            </div>
-            <div class="obj" id="develop2">
-                <a id="btn-develop2" href="#" disabled>Industrial Revolution<br>
-                    (2x carry weight, 25 gold)</a>
-            </div>
-            <div class="obj" id="genetic">
-                <a id="btn-genetic" href="#" disabled>Genetic Modification<br>
-                    (+50% carry weight, 30 gold)</a>
-            </div>
-            <div class="obj" id="portal">
-                <a id="btn-portal" href="#" disabled>Thinking With Portals<br>
-                    (science, 60 gold)</a>
-            </div>
-            <div class="obj" id="delorean">
-                <a id="btn-delorean" href="#" disabled>Build a Time Machine<br>
-                    (science, 90 gold)</a>
-            </div>
-            <div class="obj" id="back">
-                <a id="btn-back" href="#">Go Back in Time<br>
-                    (and fix history)</a>
+            <div class="upgrades">
+                <div class="obj" id="draft">
+                    <button id="btn-draft" disabled>Draft Another Dwarf
+                        <small>(<b id="dwarf-cost">1</b> gold)</small></button>
+                </div>
+                <div class="obj" id="covfefe">
+                    <button id="btn-covfefe" disabled>Hot Coffee
+                        <small>(+20% dwarf speed, 10 gold)</small></button>
+                </div>
+                <div class="obj" id="autorun">
+                    <button id="btn-autorun" disabled>Automated Adventuring
+                        <small>(20 gold)</small></button>
+                </div>
+                <div class="obj" id="fasta">
+                    <button id="btn-fasta" disabled>Red Goes Fasta!
+                        <small>(+10% dwarf speed, 25 gold)</small></button>
+                </div>
+                <div class="obj" id="illuminate">
+                    <button id="btn-illuminate" disabled>Illuminate The Forest
+                        <small>(+30% forest speed, 25 gold)</small></button>
+                </div>
+                <div class="obj" id="turborun">
+                    <button id="btn-turborun" disabled>Turbo Button
+                        <small>(2x automation speed, 30 gold)</small></button>
+                </div>
+                <div class="obj" id="speedrun">
+                    <button id="btn-speedrun" disabled>Intel Core i9
+                        <small>(2x automation speed, 40 gold)</small></button>
+                </div>
+                <div class="obj" id="orbital">
+                    <button id="btn-orbital">Make Dwarfs Work Again</button>
+                </div>
+                <div class="obj" id="develop">
+                    <button id="btn-develop" disabled>Develop The Wasteland
+                        <small>(+30% wasteland speed, 20 gold)</small></button>
+                </div>
+                <div class="obj" id="develop2">
+                    <button id="btn-develop2" disabled>Industrial Revolution
+                        <small>(2x carry weight, 25 gold)</small></button>
+                </div>
+                <div class="obj" id="genetic">
+                    <button id="btn-genetic" disabled>Genetic Modification
+                        <small>(+50% carry weight, 30 gold)</small></button>
+                </div>
+                <div class="obj" id="portal">
+                    <button id="btn-portal" disabled>Thinking With Portals
+                        <small>(science, 60 gold)</small></button>
+                </div>
+                <div class="obj" id="delorean">
+                    <button id="btn-delorean" disabled>Build a Time Machine
+                        <small>(science, 90 gold)</small></button>
+                </div>
+                <div class="obj" id="back">
+                    <button id="btn-back">Go Back in Time
+                        <small>(and fix history)</small></button>
+                </div>
+                <p class="hint">Bring gold back to the fortress to recruit more dwarfs and unlock upgrades.</p>
             </div>
         </div>
         <div id="fullscreen">
@@ -90,7 +100,7 @@
                     <p>One hundred kegs of ale opened and one thousand toasts lifted to the great deeds of heroic
                         warriors!</p>
                     <p>All work has ceased.</p>
-                    <a id="btn-continue" href="#">continue</a>
+                    <button id="btn-continue">Continue</button>
                 </div>
             </div>
             <div class="obj" id="nuke">
@@ -100,7 +110,7 @@
                         cannons lock on.</p>
                     <p>Burning spears of light fall towards the forest below. High-explosive shells find their targets
                         in a deadly gale of blazing destruction.</p>
-                    <a id="btn-continue2" href="#">continue</a>
+                    <button id="btn-continue2">Continue</button>
                 </div>
             </div>
         </div>

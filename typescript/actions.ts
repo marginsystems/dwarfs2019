@@ -6,21 +6,14 @@ $click('btn-adventure', () => {
 
     if (started) return
 
-    // if (isMobile) {
-    //     const d = document.documentElement as any
-    //     const fun = d.requestFullscreen as Function ||
-    //         d.mozRequestFullScreen as Function ||
-    //         d.webkitRequestFullScreen as Function
-    //     if (typeof fun == 'function') fun.call(d)
-    // }
+    started = true
+    if (new URLSearchParams(location.search).get('mute') == '1') return
 
     try {
         audioInit().then(playLoop)
     }
     catch (err) {
     }
-
-    started = true
 })
 
 $click('btn-draft', () => {
@@ -173,35 +166,3 @@ $click('btn-back', () => {
         }, 300)
     }, 10)
 })
-
-for (let btn of ['btn-adventure', 'btn-draft', 'btn-covfefe', 'btn-fasta', 'btn-autorun',
-    'btn-turborun', 'btn-speedrun', 'btn-illuminate', 'btn-continue', 'btn-orbital',
-    'btn-continue2', 'btn-develop', 'btn-develop2', 'btn-genetic', 'btn-portal',
-    'btn-delorean', 'btn-back']) {
-    $(btn).oncontextmenu = function (event: MouseEvent) {
-        event.preventDefault()
-    }
-}
-
-const preventDoubleTapZoom = (delay: number) => {
-    let beforeLastTouchStart = 0
-    let lastTouchStart = 0
-
-    document.addEventListener('touchstart', () => {
-        beforeLastTouchStart = lastTouchStart
-        lastTouchStart = Date.now()
-    })
-
-    document.addEventListener('touchend', (event: TouchEvent) => {
-        const touchEnd = Date.now()
-        if (touchEnd - beforeLastTouchStart < delay) {
-            event.preventDefault()
-        }
-        const target = event.target as HTMLElement
-        if (target && target.click) {
-            target.click()
-        }
-    })
-}
-
-preventDoubleTapZoom(400)
